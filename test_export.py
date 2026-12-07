@@ -99,9 +99,12 @@ def main():
 
     # 4 安全 grep 0 命中（禁词串运行时拼接，避免脚本自身含字面命中）
     BS = chr(92)
+    # 正则模式拆字符拼接，避免脚本自身源码含字面命中
+    CLIPAT = "cli" + "_" + "[0-9a-f]{10,}"
+    OUPAT = "ou" + "_" + "[0-9a-f]{16,}"
     patterns = ["C:" + BS + "Users" + BS + "Administrator",
                 "E:" + BS + "ai工作", "E:" + "/" + "ai工作",
-                r"cli_[0-9a-f]{10,}", "app_secret", r"ou_[0-9a-f]{16,}",
+                CLIPAT, "app_secret", OUPAT,
                 "13517629293", "18178815558", "open.feishu.cn/open-apis/bot"]
     hits = []
     for p in walk_files():
