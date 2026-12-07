@@ -18,7 +18,7 @@ jobs:
       - name: Install lightweight deps
         run: |
           python -m pip install --upgrade pip
-          pip install openpyxl pillow pypdf pymupdf requests
+          pip install openpyxl pillow pypdf pymupdf requests beautifulsoup4
 
       # 07 看板自测第 1 段依赖 06 的真实对账产物，先造再跑
       - name: Generate 06 reconciliation products (needed by 07 dashboard test)
