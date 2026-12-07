@@ -6,6 +6,7 @@
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -99,7 +100,7 @@ def main():
     # 4 安全 grep 0 命中（禁词串运行时拼接，避免脚本自身含字面命中）
     BS = chr(92)
     patterns = ["C:" + BS + "Users" + BS + "Administrator",
-                "E:" + BS + "ai工作", "E:/ai工作",
+                "E:" + BS + "ai工作", "E:" + "/" + "ai工作",
                 r"cli_[0-9a-f]{10,}", "app_secret", r"ou_[0-9a-f]{16,}",
                 "13517629293", "18178815558", "open.feishu.cn/open-apis/bot"]
     hits = []
@@ -185,7 +186,18 @@ def main():
             ok("8 %s 复跑通过" % d)
         else:
             bad("8 %s 复跑失败" % d, (p.stderr or "")[-150:])
-    # 复跑产物不进库（gitignore 已挡，这里不删仓库内容）
+    # 复测后清理：ignored 残留（log/out/db/mp4）删除，tracked 文件恢复提交态，
+    # 保证仓库内容不被复测修改（gitignore 挡不住工作区残留文件）
+    for root, dirs, files in os.walk(BASE):
+        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
+        for d in list(dirs):
+            if d in ("out", "out_pw"):
+                shutil.rmtree(os.path.join(root, d), ignore_errors=True)
+        for f in files:
+            if f.endswith((".log", ".db", ".mp4")):
+                os.remove(os.path.join(root, f))
+    subprocess.run(["git", "checkout", "--", "."], cwd=BASE,
+                   capture_output=True, text=True)
 
     # 9 PUBLISH.md 五步无 token
     pub = text_of(os.path.join(BASE, "..", "PUBLISH.md"))
