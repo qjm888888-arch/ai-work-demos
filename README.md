@@ -1,5 +1,7 @@
 # ai-work-demos · Python 自动化演示作品集
 
+[![tests](https://github.com/qjm888888-arch/ai-work-demos/actions/workflows/tests.yml/badge.svg)](https://github.com/qjm888888-arch/ai-work-demos/actions/workflows/tests.yml)
+
 > 自研演示项目 · 数据全部虚构或来自公开练习站 · 无真实客户数据 · MIT 许可
 
 9 个可现场演示的 Python 自动化项目，覆盖数据采集、文档问答、小程序、OCR、
