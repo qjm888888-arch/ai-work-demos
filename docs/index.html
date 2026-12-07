@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ai-work-demos · Python 自动化演示作品集</title>
+<style>
+  :root{--brand:#ff4d2e;--ink:#222;--sub:#888;--line:#eee;--bg:#f5f6f8;--card:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:34px 0 22px}
+  h1{font-size:28px;letter-spacing:1px}
+  h1 b{color:var(--brand)}
+  .tagline{color:var(--sub);margin-top:6px}
+  .declare{display:inline-block;margin-top:12px;font-size:13px;color:#0a7d43;background:#eafaf1;border:1px solid #b7ebd4;border-radius:4px;padding:4px 10px}
+  nav{background:#2b2f36;color:#c8ccd2;font-size:13px}
+  nav .wrap{display:flex;height:36px;align-items:center}
+  nav a{color:#c8ccd2;margin-right:18px}
+  nav a:hover{color:#fff}
+  main{padding:26px 0 40px}
+  h2{font-size:19px;margin:26px 0 12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;font-size:13.5px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#fafafa;font-weight:600}
+  td a{color:var(--brand);text-decoration:none}
+  td a:hover{text-decoration:underline}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+  .card{background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .card img{width:100%;display:block}
+  .card .cap{padding:10px 12px;font-size:13px}
+  .card .cap a{color:var(--brand);text-decoration:none;font-weight:600}
+  .demo-link{display:inline-block;margin-top:18px;background:var(--brand);color:#fff;border-radius:6px;padding:10px 22px;font-size:14px;text-decoration:none}
+  .demo-link:hover{opacity:.9}
+  footer{border-top:1px solid var(--line);padding:20px 0;color:var(--sub);font-size:12.5px;background:#fff}
+  code{background:#f0f1f3;border-radius:3px;padding:1px 5px;font-size:12.5px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="../README.md">作品集 README</a>
+  <a href="./">首页</a>
+  <a href="demo/07-dashboard.html">在线演示：数据看板</a>
+  <a href="demo/02-rag-report.html">在线演示：RAG 报告</a>
+</div></nav>
+
+<header><div class="wrap">
+  <h1>ai-work-<b>demos</b></h1>
+  <div class="tagline">9 个 Python 自动化演示项目 · 数据采集 / 文档问答 / 小程序 / OCR / 视频 / Excel / 看板 / 爬虫推送 / PDF</div>
+  <div class="declare">自研演示项目 · 数据全部虚构或来自公开练习站 · MIT 许可</div>
+</div></header>
+
+<main><div class="wrap">
+
+  <h2>作品一览</h2>
+  <table>
+    <tr><th>演示</th><th>能力</th><th>目录</th></tr>
+    <tr><td>01 数据采集</td><td>两级抓取 + 重试限速 + 断点续跑 + 离线回放</td><td><a href="../01-数据采集/README.md">README</a></td></tr>
+    <tr><td>02 RAG 文档问答</td><td>语料切块索引 + 问答 + HTML 报告</td><td><a href="../02-RAG文档问答/README.md">README</a></td></tr>
+    <tr><td>03 微信小程序</td><td>预约下单后端 + 小程序前端（纯标准库）</td><td><a href="../03-微信小程序/README.md">README</a></td></tr>
+    <tr><td>04 批量 OCR 台账</td><td>单据图 OCR → 字段抽取 → 校验 → Excel 台账</td><td><a href="../04-批量OCR台账/README.md">README</a></td></tr>
+    <tr><td>05 视频批处理</td><td>转码 / 切片 / 封面 / 硬字幕 / 改名</td><td><a href="../05-视频批处理/README.md">README</a></td></tr>
+    <tr><td>06 Excel 清洗对账</td><td>脏表清洗 + 两表对账 + 差异清单</td><td><a href="../06-Excel清洗对账/README.md">README</a></td></tr>
+    <tr><td>07 数据看板</td><td>单文件离线 HTML 看板，双击即开</td><td><a href="../07-数据看板/README.md">README</a></td></tr>
+    <tr><td>08 定时爬虫推送</td><td>抓取更新 + 增量推送群通知</td><td><a href="../08-定时爬虫飞书推送/README.md">README</a></td></tr>
+    <tr><td>10 PDF 批量处理</td><td>合并 / 拆分 / 水印 / 抽文字 / 加密</td><td><a href="../10-PDF批量处理/README.md">README</a></td></tr>
+  </table>
+
+  <h2>运行其一</h2>
+  <p>从仓库根目录：</p>
+  <p><code>cd 06-Excel清洗对账 &amp;&amp; python make_data.py &amp;&amp; python reconcile.py --data data --out out --clean</code></p>
+  <p>重依赖说明：04 需 easyocr，05 需 ffmpeg，其余为标准库或轻量第三方包（详见各目录 README）。</p>
+
+  <a class="demo-link" href="demo/07-dashboard.html">打开在线演示：数据看板 →</a>
+
+  <h2>产物截图</h2>
+  <div class="cards">
+    <div class="card"><a href="screenshots/01-数据采集.png"><img src="screenshots/01-数据采集.png" alt="数据采集导出"></a><div class="cap"><a href="../01-数据采集/README.md">01 数据采集</a></div></div>
+    <div class="card"><a href="screenshots/02-RAG报告.png"><img src="screenshots/02-RAG报告.png" alt="RAG 报告"></a><div class="cap"><a href="../02-RAG文档问答/README.md">02 RAG 问答</a></div></div>
+    <div class="card"><a href="screenshots/03-小程序-服务页.png"><img src="screenshots/03-小程序-服务页.png" alt="小程序服务页"></a><div class="cap"><a href="../03-微信小程序/README.md">03 小程序</a></div></div>
+    <div class="card"><a href="screenshots/04-OCR台账.png"><img src="screenshots/04-OCR台账.png" alt="OCR 台账"></a><div class="cap"><a href="../04-批量OCR台账/README.md">04 OCR 台账</a></div></div>
+    <div class="card"><a href="screenshots/05-视频批处理-封面.png"><img src="screenshots/05-视频批处理-封面.png" alt="视频批处理封面"></a><div class="cap"><a href="../05-视频批处理/README.md">05 视频批处理</a></div></div>
+    <div class="card"><a href="screenshots/06-Excel对账.png"><img src="screenshots/06-Excel对账.png" alt="Excel 对账"></a><div class="cap"><a href="../06-Excel清洗对账/README.md">06 Excel 对账</a></div></div>
+    <div class="card"><a href="screenshots/07-数据看板.png"><img src="screenshots/07-数据看板.png" alt="数据看板"></a><div class="cap"><a href="../07-数据看板/README.md">07 数据看板</a></div></div>
+    <div class="card"><a href="screenshots/08-爬虫推送卡片.png"><img src="screenshots/08-爬虫推送卡片.png" alt="爬虫推送卡片"></a><div class="cap"><a href="../08-定时爬虫飞书推送/README.md">08 爬虫推送</a></div></div>
+  </div>
+
+  <h2>说明</h2>
+  <p>全部为自研演示项目：数据虚构或来自公开练习站（books.toscrape 等），无真实客户数据、真实成交或评价。代码 MIT 许可，详见根目录 LICENSE 与 NOTICE。</p>
+
+</div></main>
+
+<footer><div class="wrap">
+  ai-work-demos · 本地构建测试通过 · GitHub Pages 从 /docs 发布（推送后生效）
+</div></footer>
+
+</body>
+</html>

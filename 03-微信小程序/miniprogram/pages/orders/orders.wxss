@@ -1,0 +1,18 @@
+.section-title { font-size: 28rpx; font-weight: 600; margin-bottom: 16rpx; }
+.row { display: flex; align-items: center; }
+.input { flex: 1; background: #f5f6f8; border-radius: 10rpx; padding: 18rpx 20rpx; font-size: 28rpx; }
+.query-btn { margin-left: 16rpx; font-size: 26rpx; }
+
+.empty { text-align: center; color: #999; font-size: 28rpx; padding: 40rpx 0; }
+
+.order-head { display: flex; justify-content: space-between; align-items: center; }
+.order-name { font-size: 28rpx; font-weight: 600; }
+.order-status { font-size: 24rpx; padding: 4rpx 14rpx; border-radius: 8rpx; }
+.status-待服务 { color: #1a73e8; background: #e8f0fe; }
+.status-已服务 { color: #2e8b57; background: #e6f5ec; }
+.status-已取消 { color: #999; background: #f0f0f0; }
+.order-line { font-size: 26rpx; color: #666; margin-top: 10rpx; }
+.cancel-btn {
+  margin-top: 18rpx; font-size: 26rpx; color: #e64340;
+  background: #fdeeee; border-radius: 10rpx;
+}

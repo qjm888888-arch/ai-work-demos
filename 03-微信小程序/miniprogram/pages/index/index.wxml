@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="demo-banner">自研演示项目 · 可现场演示</view>
+
+  <view wx:if="{{loading}}" class="card">加载中…</view>
+
+  <view wx:elif="{{services.length === 0}}" class="card">暂无服务</view>
+
+  <block wx:else>
+    <view class="card" wx:for="{{services}}" wx:key="service_id"
+          bindtap="goDetail" data-id="{{item.service_id}}">
+      <view class="svc-name">{{item.name}}</view>
+      <view class="svc-desc">{{item.desc}}</view>
+      <view class="svc-meta">
+        <text class="price">¥{{item.price}}</text>
+        <text class="duration">约 {{item.duration_min}} 分钟</text>
+        <text class="slots-count">{{item.slots.length}} 个可约时段</text>
+      </view>
+    </view>
+    <view class="tip">点选服务查看可约时段并预约</view>
+  </block>
+</view>

@@ -1,0 +1,59 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lightweight-tests:
+    name: Lightweight demo self-tests (01/02/03/06/07/08/10)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install openpyxl pillow pypdf pymupdf requests
+
+      # 07 看板自测第 1 段依赖 06 的真实对账产物，先造再跑
+      - name: Generate 06 reconciliation products (needed by 07 dashboard test)
+        working-directory: 06-Excel清洗对账
+        run: |
+          python make_data.py
+          python reconcile.py --data data --out out --clean
+
+      - name: 01 数据采集 · 离线夹具模式
+        working-directory: 01-数据采集
+        run: python scraper.py --offline --pages 1 --detail 1
+
+      - name: 02 RAG 文档问答 · 固定问题集报告
+        working-directory: 02-RAG文档问答
+        run: python rag.py --demo
+
+      - name: 03 微信小程序 · 后端接口自测
+        working-directory: 03-微信小程序
+        run: python test_api.py
+
+      - name: 06 Excel 清洗对账 · 自测
+        working-directory: 06-Excel清洗对账
+        run: python test_reconcile.py
+
+      - name: 07 数据看板 · 自测
+        working-directory: 07-数据看板
+        run: python test_dashboard.py
+
+      - name: 08 定时爬虫飞书推送 · 自测（mock webhook）
+        working-directory: 08-定时爬虫飞书推送
+        run: python test_crawler.py
+
+      - name: 10 PDF 批量处理 · 五操作自测
+        working-directory: 10-PDF批量处理
+        run: python test_pdf.py
+
+      # 重依赖不放进默认 job（避免徽章长期红）：
+      #   04 需 easyocr（模型重）  05 需 ffmpeg —— README 写明本地跑法

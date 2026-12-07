@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="demo-banner">自研演示项目 · 可现场演示</view>
+
+  <view wx:if="{{loading}}" class="card">加载中…</view>
+
+  <block wx:elif="{{service}}">
+    <view class="card">
+      <view class="svc-name">{{service.name}}</view>
+      <view class="svc-desc">{{service.desc}}</view>
+      <view class="svc-meta">
+        <text class="price">¥{{service.price}}</text>
+        <text class="duration">约 {{service.duration_min}} 分钟</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">选择预约日期</view>
+      <picker mode="date" value="{{date}}" start="{{today}}" bindchange="onDateChange">
+        <view class="date-picker">预约日期：{{date}} ▾</view>
+      </picker>
+
+      <view class="section-title">选择时段</view>
+      <view wx:if="{{slotsLoading}}" class="hint">加载时段中…</view>
+      <view wx:elif="{{slots.length === 0}}" class="hint">该日暂无可约时段</view>
+      <view wx:else class="slots">
+        <view wx:for="{{slots}}" wx:key="slot"
+              class="slot {{item.available ? '' : 'disabled'}} {{selectedSlot === item.slot ? 'selected' : ''}}"
+              bindtap="onSlotTap" data-slot="{{item.slot}}" data-available="{{item.available}}">
+          {{item.slot}}{{item.available ? '' : '（已约）'}}
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">联系人信息</view>
+      <input class="input" type="number" maxlength="11" placeholder="手机号（11 位）"
+             value="{{phone}}" bindinput="onPhoneInput" />
+      <input class="input" placeholder="联系人姓名" value="{{name}}"
+             bindinput="onNameInput" />
+    </view>
+
+    <button class="btn-primary submit-btn" bindtap="submit" loading="{{submitting}}">
+      提交预约（¥{{service.price}}）
+    </button>
+    <view class="tip">同一手机号同一时段仅可预约一次</view>
+  </block>
+
+  <view wx:else class="card">服务不存在</view>
+</view>

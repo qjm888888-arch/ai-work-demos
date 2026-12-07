@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="demo-banner">自研演示项目 · 可现场演示</view>
+
+  <view class="card">
+    <view class="section-title">查询我的预约</view>
+    <view class="row">
+      <input class="input" type="number" maxlength="11" placeholder="输入手机号查询"
+             value="{{phone}}" bindinput="onPhoneInput" />
+      <button class="btn-primary query-btn" bindtap="query">查询</button>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card">加载中…</view>
+
+  <view wx:elif="{{orders.length === 0}}" class="card empty">暂无预约记录</view>
+
+  <block wx:else>
+    <view class="card" wx:for="{{orders}}" wx:key="order_id">
+      <view class="order-head">
+        <text class="order-name">{{item.name}} · {{item.service_name}}</text>
+        <text class="order-status status-{{item.status}}">{{item.status}}</text>
+      </view>
+      <view class="order-line">订单号：{{item.order_id}}</view>
+      <view class="order-line">{{item.date}} {{item.slot}} · ¥{{item.price}}</view>
+      <button wx:if="{{item.status === '待服务'}}"
+              class="cancel-btn" bindtap="cancel" data-id="{{item.order_id}}">
+        取消预约
+      </button>
+    </view>
+  </block>
+</view>

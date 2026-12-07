@@ -1,0 +1,23 @@
+# 运行产物
+out/
+out_pw/
+data/*.log
+*.log
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# 视频与模型（不进公开仓库）
+*.mp4
+*.mov
+*.avi
+
+# 工具临时
+.DS_Store
+Thumbs.db

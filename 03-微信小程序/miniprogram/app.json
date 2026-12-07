@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/orders/orders"
+  ],
+  "window": {
+    "navigationBarTitleText": "上门服务预约",
+    "navigationBarBackgroundColor": "#1a73e8",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#1a73e8",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "服务" },
+      { "pagePath": "pages/orders/orders", "text": "我的预约" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

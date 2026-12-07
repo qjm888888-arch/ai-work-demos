@@ -1,0 +1,13 @@
+{
+  "orders_total": 300,
+  "orders_illegal_date": 5,
+  "orders_duplicate": 10,
+  "orders_cleaned": 285,
+  "bank_total": 260,
+  "exact": 240,
+  "tolerance": 3,
+  "one_sided_total": 59,
+  "orders_only": 42,
+  "bank_only": 17,
+  "fee_diff_pct": 0.63
+}

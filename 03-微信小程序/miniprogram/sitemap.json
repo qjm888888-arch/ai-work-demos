@@ -1,0 +1,4 @@
+{
+  "desc": "自研演示项目，站点地图无收录必要",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}
