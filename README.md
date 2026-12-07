@@ -68,7 +68,7 @@ CI（`.github/workflows/tests.yml`）只跑轻量 7 项：01/02/03/06/07/08/10�
 
 GitHub Pages 从 `/docs` 发布（推送后在 Settings → Pages 选Deploy from a branch → main / `/docs`）：
 
-- 落地页：<https://\<用户名\>.github.io/ai-work-demos/>（推送后由仓库主人替换用户名）
+- 落地页：<https://qjm888888-arch.github.io/ai-work-demos/>
 - 数据看板（单文件静态，双击即开）：[docs/demo/07-dashboard.html](docs/demo/07-dashboard.html)
 - RAG 问答报告：[docs/demo/02-rag-report.html](docs/demo/02-rag-report.html)
 
