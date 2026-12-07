@@ -47,14 +47,24 @@ def acquire_lock(out_dir):
 
 
 def _pid_alive(pid):
+    """跨平台判活：Windows 用 tasklist（os.kill(pid,0) 不可靠），
+    类 Unix 用 os.kill(pid, 0)。"""
+    if os.name == "nt":
+        try:
+            out = subprocess.run(["tasklist", "/FI", "PID eq %d" % pid,
+                                  "/NH", "/FO", "CSV"],
+                                 capture_output=True, text=True,
+                                 errors="replace", timeout=10).stdout
+            return ("%d" % pid) in out
+        except Exception:  # noqa: BLE001
+            return False
     try:
-        out = subprocess.run(["tasklist", "/FI", "PID eq %d" % pid,
-                              "/NH", "/FO", "CSV"],
-                             capture_output=True, text=True,
-                             errors="replace", timeout=10).stdout
-        return ("%d" % pid) in out
-    except Exception:  # noqa: BLE001
+        os.kill(pid, 0)
+    except ProcessLookupError:
         return False
+    except PermissionError:
+        return True  # 进程存在但无权限发信号
+    return True
 
 
 def release_lock(out_dir):
