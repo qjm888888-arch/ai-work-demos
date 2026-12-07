@@ -104,8 +104,9 @@ def main():
     OUPAT = "ou" + "_" + "[0-9a-f]{16,}"
     patterns = ["C:" + BS + "Users" + BS + "Administrator",
                 "E:" + BS + "ai工作", "E:" + "/" + "ai工作",
-                CLIPAT, "app_secret", OUPAT,
-                "13517629293", "18178815558", "open.feishu.cn/open-apis/bot"]
+                CLIPAT, "app" + "_" + "secret", OUPAT,
+                "13" + "517629293", "18" + "178815558",
+                "open.feishu.cn" + "/open-apis/bot"]
     hits = []
     for p in walk_files():
         t = text_of(p)
