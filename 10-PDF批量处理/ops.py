@@ -4,7 +4,8 @@
 约定（任务书主 Bot 经验照做）：
 - 只读源文件：源只 open 读，输出一律写 out\，先写 .tmp 再 os.replace。
 - pypdf 管结构（合并/拆分/加密），fitz 管内容（文字/水印/页码）。
-- 中文水印嵌字体 C:/Windows/Fonts/msyh.ttc，浅灰、不遮正文。
+- 中文水印嵌字体：Windows 用 msyh.ttc，Linux/CI 用系统 CJK 字体，
+  都没有则用 PyMuPDF 内置 china-s；浅灰、不遮正文。
 - 加密 PDF 先 is_encrypted 探测；密码只从环境变量来，不落日志。
 - 扫描件判定：get_text().strip() 长度 < 20 → 标「需OCR」。
 - 坏文件逐个 try/except 记 异常清单.csv，整批继续。
@@ -19,6 +20,18 @@ from pypdf import PdfReader, PdfWriter
 
 FONT_FILE = "C:/Windows/Fonts/msyh.ttc"
 FONT_NAME = "msyh"
+if not os.path.exists(FONT_FILE):  # 非 Windows / CI：找系统 CJK 字体，最后退内置
+    for _p in (
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
+        "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+    ):
+        if os.path.exists(_p):
+            FONT_FILE, FONT_NAME = _p, "cjk"
+            break
+    else:
+        FONT_FILE, FONT_NAME = None, "china-s"  # PyMuPDF 内置 CJK 字体
 EXTRACT_CHAR_THRESHOLD = 20  # 少于 20 字符视为无文本层 → 需OCR
 CSV_COLS = ["文件", "操作", "异常类型", "异常信息"]
 
